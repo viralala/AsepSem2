@@ -17,7 +17,7 @@ const nextConfig = {
         headers: [
           {
             key: "Content-Security-Policy",
-            value: "frame-src https://alphafold.ebi.ac.uk https://www.ncbi.nlm.nih.gov;",
+            value: "frame-src https://alphafold.ebi.ac.uk https://www.ncbi.nlm.nih.gov; connect-src * blob: data:; worker-src blob:;",
           },
         ],
       },
