@@ -3,7 +3,7 @@ import os
 import re
 from typing import List
 
-import anthropic
+import google.generativeai as genai
 import httpx
 from fastapi import APIRouter, File, Form, HTTPException, UploadFile
 from tenacity import retry, stop_after_attempt, wait_exponential
@@ -74,13 +74,14 @@ async def _query_gwas(rsid: str) -> List[GWASAssociation]:
 
 
 async def _generate_report(associations: List[GWASAssociation], user_type: str) -> str:
-    api_key = os.getenv("ANTHROPIC_API_KEY")
+    api_key = os.getenv("GEMINI_API_KEY")
     if not api_key or not associations:
         if not associations:
             return "No significant genetic associations were found in your uploaded data based on the GWAS Catalog."
         return "AI report generation is unavailable (API key not configured)."
 
-    client = anthropic.Anthropic(api_key=api_key)
+    genai.configure(api_key=api_key)
+    model = genai.GenerativeModel("gemini-2.0-flash")
 
     assoc_text = "\n".join(
         f"- {a.rsid}: associated with '{a.trait}' "
@@ -110,12 +111,8 @@ Write a clear, organized report covering:
 Keep it under 400 words. Do NOT provide specific medical advice."""
 
     try:
-        response = client.messages.create(
-            model="claude-sonnet-4-20250514",
-            max_tokens=600,
-            messages=[{"role": "user", "content": prompt}],
-        )
-        return response.content[0].text
+        response = model.generate_content(prompt)
+        return response.text
     except Exception:
         return "AI report generation failed. Please review the raw associations above."
 
