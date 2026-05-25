@@ -20,7 +20,7 @@ export default function AboutPage() {
 
       <div className="space-y-8">
         {/* Mission */}
-        <section className="bg-card border border-border rounded-xl p-6">
+        <section className="glass-card rounded-xl p-6">
           <h2 className="text-lg font-semibold text-foreground mb-3">Mission</h2>
           <p className="text-sm text-foreground/70 leading-relaxed">
             Public genomic databases like NCBI and UniProt contain an extraordinary wealth of knowledge,
@@ -31,7 +31,7 @@ export default function AboutPage() {
         </section>
 
         {/* Features */}
-        <section className="bg-card border border-border rounded-xl p-6">
+        <section className="glass-card rounded-xl p-6">
           <h2 className="text-lg font-semibold text-foreground mb-4 flex items-center gap-2">
             <Database className="w-4 h-4 text-teal-400" />
             What you can do
@@ -65,7 +65,7 @@ export default function AboutPage() {
                 href={url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-start justify-between p-4 bg-card border border-border rounded-xl hover:border-teal-500/30 hover:bg-teal-500/5 transition-all group"
+                className="flex items-start justify-between p-4 glass-card rounded-xl hover:border-teal-500/30 hover:bg-teal-500/5 transition-all group"
               >
                 <div>
                   <p className="font-medium text-sm text-foreground group-hover:text-teal-400 transition-colors">{name}</p>
@@ -78,7 +78,7 @@ export default function AboutPage() {
         </section>
 
         {/* AI disclaimer */}
-        <section className="bg-card border border-border rounded-xl p-6">
+        <section className="glass-card rounded-xl p-6">
           <h2 className="text-lg font-semibold text-foreground mb-3 flex items-center gap-2">
             <Bot className="w-4 h-4 text-purple-400" />
             AI Disclaimer

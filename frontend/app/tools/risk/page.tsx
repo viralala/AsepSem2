@@ -93,7 +93,7 @@ export default function RiskPage() {
 
       {/* Upload card */}
       {!report && (
-        <div className="bg-card border border-border rounded-2xl p-6 mb-6">
+        <div className="glass-card rounded-2xl p-6 mb-6">
           {/* Dropzone */}
           <div
             onDrop={handleDrop}
@@ -190,7 +190,7 @@ export default function RiskPage() {
               { label: "GWAS hits", value: report.associations_found.length },
               { label: "Unique traits", value: [...new Set(report.associations_found.map(a => a.trait))].length },
             ].map(({ label, value }) => (
-              <div key={label} className="bg-card border border-border rounded-xl p-4 text-center">
+              <div key={label} className="glass-card rounded-xl p-4 text-center">
                 <div className="text-2xl font-bold font-mono text-orange-400">{value}</div>
                 <div className="text-xs text-muted-foreground mt-0.5">{label}</div>
               </div>
@@ -198,7 +198,7 @@ export default function RiskPage() {
           </div>
 
           {/* AI report */}
-          <div className="bg-card border border-border rounded-2xl p-6">
+          <div className="glass-card rounded-2xl p-6">
             <h2 className="font-semibold text-foreground mb-4 flex items-center gap-2">
               <Shield className="w-4 h-4 text-teal-400" />
               AI-Generated Summary
@@ -216,7 +216,7 @@ export default function RiskPage() {
 
           {/* Associations table */}
           {report.associations_found.length > 0 && (
-            <div className="bg-card border border-border rounded-xl overflow-hidden">
+            <div className="glass-card rounded-xl overflow-hidden">
               <div className="px-5 py-3 border-b border-border">
                 <h3 className="text-sm font-semibold text-foreground">Raw GWAS Associations</h3>
                 <p className="text-xs text-muted-foreground mt-0.5">All associations are from the GWAS Catalog (EBI). p-value thresholds may vary by study.</p>

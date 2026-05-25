@@ -48,7 +48,7 @@ export default function GeneDetailPage() {
   return (
     <div className="max-w-7xl mx-auto px-4 py-8">
       {/* Header */}
-      <div className="bg-card border border-border rounded-2xl p-6 mb-6">
+      <div className="glass-card rounded-2xl p-6 mb-6">
         <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
           <div>
             <div className="flex items-center gap-3 mb-2">
@@ -104,7 +104,7 @@ export default function GeneDetailPage() {
         <div className="lg:col-span-2 space-y-6">
           {/* Diseases */}
           {gene.diseases.length > 0 && (
-            <div className="bg-card border border-border rounded-xl p-5">
+            <div className="glass-card rounded-xl p-5">
               <h2 className="text-sm font-semibold text-foreground mb-3 flex items-center gap-2">
                 <AlertCircle className="w-4 h-4 text-red-400" />
                 Associated Diseases
@@ -121,7 +121,7 @@ export default function GeneDetailPage() {
 
           {/* RefSeq IDs */}
           {gene.refseq_ids.length > 0 && (
-            <div className="bg-card border border-border rounded-xl p-5">
+            <div className="glass-card rounded-xl p-5">
               <h2 className="text-sm font-semibold text-foreground mb-3 flex items-center gap-2">
                 <Dna className="w-4 h-4 text-blue-400" />
                 RefSeq Accessions
@@ -144,7 +144,7 @@ export default function GeneDetailPage() {
 
           {/* Publications */}
           {publications.length > 0 && (
-            <div className="bg-card border border-border rounded-xl p-5">
+            <div className="glass-card rounded-xl p-5">
               <h2 className="text-sm font-semibold text-foreground mb-3 flex items-center gap-2">
                 <BookOpen className="w-4 h-4 text-green-400" />
                 Recent Publications
@@ -181,7 +181,7 @@ export default function GeneDetailPage() {
 
           {/* Aliases */}
           {gene.aliases.filter(Boolean).length > 0 && (
-            <div className="bg-card border border-border rounded-xl p-4">
+            <div className="glass-card rounded-xl p-4">
               <h2 className="text-xs font-semibold text-muted-foreground mb-2 uppercase tracking-wide">Aliases</h2>
               <p className="font-mono text-sm text-foreground/70 leading-relaxed">
                 {gene.aliases.filter(Boolean).join(" · ")}
@@ -202,7 +202,7 @@ export default function GeneDetailPage() {
 function GeneDetailSkeleton() {
   return (
     <div className="max-w-7xl mx-auto px-4 py-8 space-y-6">
-      <div className="bg-card border border-border rounded-2xl p-6">
+      <div className="glass-card rounded-2xl p-6">
         <div className="flex justify-between">
           <div className="space-y-3">
             <div className="skeleton h-8 w-32" />
@@ -223,13 +223,13 @@ function GeneDetailSkeleton() {
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         <div className="lg:col-span-2 space-y-6">
           {[1, 2].map(i => (
-            <div key={i} className="bg-card border border-border rounded-xl p-5 space-y-2">
+            <div key={i} className="glass-card rounded-xl p-5 space-y-2">
               <div className="skeleton h-4 w-32" />
               <div className="skeleton h-8 w-full rounded-lg" />
             </div>
           ))}
         </div>
-        <div className="bg-card border border-border rounded-xl p-5 space-y-3">
+        <div className="glass-card rounded-xl p-5 space-y-3">
           <div className="skeleton h-4 w-28" />
           <div className="skeleton h-3.5 w-full" />
           <div className="skeleton h-3.5 w-5/6" />

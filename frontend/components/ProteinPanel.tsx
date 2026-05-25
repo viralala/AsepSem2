@@ -26,7 +26,7 @@ export function ProteinPanel({ geneId, organism = "human" }: Props) {
 
   if (loading) return <ProteinPanelSkeleton />;
   if (error) return (
-    <div className="bg-card border border-border rounded-xl p-5 flex items-center gap-3 text-muted-foreground">
+    <div className="glass-card rounded-xl p-5 flex items-center gap-3 text-muted-foreground">
       <AlertCircle className="w-4 h-4 text-red-400 shrink-0" />
       <p className="text-sm">Protein data unavailable: {error}</p>
     </div>
@@ -34,7 +34,7 @@ export function ProteinPanel({ geneId, organism = "human" }: Props) {
   if (!protein) return null;
 
   return (
-    <div className="bg-card border border-border rounded-xl overflow-hidden">
+    <div className="glass-card rounded-xl overflow-hidden">
       {/* Header */}
       <div className="px-5 py-4 border-b border-border flex items-start justify-between">
         <div>
@@ -131,7 +131,7 @@ export function ProteinPanel({ geneId, organism = "human" }: Props) {
 
 function ProteinPanelSkeleton() {
   return (
-    <div className="bg-card border border-border rounded-xl p-5 space-y-4">
+    <div className="glass-card rounded-xl p-5 space-y-4">
       <div className="flex items-start justify-between">
         <div className="space-y-2">
           <div className="skeleton h-5 w-48" />

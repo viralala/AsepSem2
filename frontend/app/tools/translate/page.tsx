@@ -142,7 +142,7 @@ function TranslateContent() {
       </div>
 
       {/* Input card */}
-      <div className="bg-card border border-border rounded-2xl p-6 mb-6">
+      <div className="glass-card rounded-2xl p-6 mb-6">
         <div className="mb-4">
           <label className="block text-xs font-medium text-muted-foreground mb-2 uppercase tracking-wide">
             GenBank Accession (optional)
@@ -222,7 +222,7 @@ function TranslateContent() {
               { label: "GC content", value: `${result.gc_content}%` },
               { label: "Codons", value: result.codons.length },
             ].map(({ label, value }) => (
-              <div key={label} className="bg-card border border-border rounded-xl p-4 text-center">
+              <div key={label} className="glass-card rounded-xl p-4 text-center">
                 <div className="text-2xl font-bold font-mono text-teal-400">{value}</div>
                 <div className="text-xs text-muted-foreground mt-0.5">{label}</div>
               </div>
@@ -242,7 +242,7 @@ function TranslateContent() {
           </div>
 
           {/* Codon animation table */}
-          <div className="bg-card border border-border rounded-2xl p-5">
+          <div className="glass-card rounded-2xl p-5">
             <div className="flex items-center justify-between mb-4">
               <h3 className="text-sm font-semibold text-foreground">Codon-by-Codon Breakdown</h3>
               <div className="flex gap-2">

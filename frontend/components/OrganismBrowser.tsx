@@ -73,7 +73,7 @@ export function OrganismBrowser() {
               "flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-medium transition-all duration-200",
               active === org
                 ? "bg-teal-600 text-white shadow-lg shadow-teal-900/50"
-                : "bg-card border border-border text-muted-foreground hover:text-foreground hover:border-teal-500/30"
+                : "glass-card text-muted-foreground hover:text-foreground hover:border-teal-500/30"
             )}
           >
             <span>{ORGANISM_INFO[org].emoji}</span>
@@ -84,7 +84,7 @@ export function OrganismBrowser() {
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
         {/* Genome stats */}
-        <div className="bg-card border border-border rounded-xl p-5 col-span-1">
+        <div className="glass-card rounded-xl p-5 col-span-1">
           <div className="flex items-center gap-3 mb-4">
             <div className="w-10 h-10 rounded-xl bg-teal-500/10 flex items-center justify-center text-2xl">
               {info.emoji}
@@ -110,7 +110,7 @@ export function OrganismBrowser() {
         </div>
 
         {/* Key genes */}
-        <div className="bg-card border border-border rounded-xl p-5 col-span-1">
+        <div className="glass-card rounded-xl p-5 col-span-1">
           <h4 className="text-sm font-semibold text-foreground mb-3 flex items-center gap-2">
             <Dna className="w-4 h-4 text-teal-400" />
             Key Genes
@@ -142,14 +142,14 @@ export function OrganismBrowser() {
         </div>
 
         {/* Sample sequences */}
-        <div className="bg-card border border-border rounded-xl p-5 col-span-1">
+        <div className="glass-card rounded-xl p-5 col-span-1">
           <h4 className="text-sm font-semibold text-foreground mb-3 flex items-center gap-2">
             <Database className="w-4 h-4 text-blue-400" />
             Sample Sequences
           </h4>
           <div className="space-y-2">
             {SAMPLE_FASTAS[active].map(s => (
-              <div key={s.accession} className="p-3 bg-navy-800/40 border border-border rounded-lg">
+              <div key={s.accession} className="p-3 bg-navy-800/40 glass-card rounded-lg">
                 <p className="text-xs text-foreground/80 mb-2">{s.label}</p>
                 <div className="flex gap-2">
                   <button

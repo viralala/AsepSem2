@@ -66,7 +66,7 @@ function SearchContent() {
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Gene name, symbol, or disease keyword…"
-              className="w-full pl-11 pr-4 py-3 bg-card border border-border rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-teal-500/50 placeholder:text-muted-foreground"
+              className="w-full pl-11 pr-4 py-3 glass-card rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-teal-500/50 placeholder:text-muted-foreground"
             />
           </div>
           <div className="flex gap-2">
@@ -75,7 +75,7 @@ function SearchContent() {
               <select
                 value={organism}
                 onChange={(e) => setOrganism(e.target.value as Organism | "")}
-                className="pl-9 pr-8 py-3 bg-card border border-border rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-teal-500/50 text-foreground appearance-none cursor-pointer"
+                className="pl-9 pr-8 py-3 glass-card rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-teal-500/50 text-foreground appearance-none cursor-pointer"
               >
                 <option value="">All organisms</option>
                 {(Object.entries(ORGANISM_INFO) as [Organism, (typeof ORGANISM_INFO)[Organism]][]).map(
