@@ -1,7 +1,7 @@
 import os
 from typing import AsyncIterator
 
-import anthropic
+import google.generativeai as genai
 from fastapi import APIRouter, HTTPException
 from fastapi.responses import StreamingResponse
 
@@ -9,7 +9,7 @@ from models.schemas import ChatRequest, ChatResponse, UserType
 
 router = APIRouter(prefix="/chat", tags=["chat"])
 
-CLAUDE_MODEL = "claude-sonnet-4-20250514"
+GEMINI_MODEL = "gemini-2.0-flash"
 
 SYSTEM_PROMPTS = {
     UserType.layperson: """You are BioAI, a friendly and approachable genomics assistant.
@@ -36,51 +36,63 @@ def _build_system_prompt(user_type: UserType, context: str | None) -> str:
     return base
 
 
+def _get_gemini_client() -> genai.GenerativeModel:
+    api_key = os.getenv("GEMINI_API_KEY")
+    if not api_key:
+        raise HTTPException(status_code=500, detail="GEMINI_API_KEY not configured")
+    genai.configure(api_key=api_key)
+    return genai.GenerativeModel(GEMINI_MODEL)
+
+
+def _convert_messages_to_gemini(messages: list) -> list[dict]:
+    """Convert OpenAI-style messages to Gemini history format."""
+    history = []
+    for m in messages:
+        role = "user" if m.role == "user" else "model"
+        history.append({"role": role, "parts": [m.content]})
+    return history
+
+
 @router.post("/message", response_model=ChatResponse)
 async def chat_message(req: ChatRequest):
-    api_key = os.getenv("ANTHROPIC_API_KEY")
-    if not api_key:
-        raise HTTPException(status_code=500, detail="ANTHROPIC_API_KEY not configured")
-
-    client = anthropic.Anthropic(api_key=api_key)
+    model = _get_gemini_client()
     system_prompt = _build_system_prompt(req.user_type, req.context)
 
-    messages = [{"role": m.role, "content": m.content} for m in req.messages]
+    # Separate the last user message from history
+    messages = req.messages
+    history = _convert_messages_to_gemini(messages[:-1]) if len(messages) > 1 else []
+    last_message = messages[-1].content if messages else ""
 
     try:
-        response = client.messages.create(
-            model=CLAUDE_MODEL,
-            max_tokens=1024,
-            system=system_prompt,
-            messages=messages,
-        )
-        reply = response.content[0].text
-        tokens = response.usage.input_tokens + response.usage.output_tokens
+        chat = model.start_chat(history=history)
+        # Prepend system prompt to first message context
+        full_message = f"{system_prompt}\n\n{last_message}" if not history else last_message
+        response = chat.send_message(full_message)
+        reply = response.text
+        # Gemini doesn't expose token counts the same way; use a rough estimate
+        tokens = response.usage_metadata.total_token_count if hasattr(response, "usage_metadata") else 0
         return ChatResponse(reply=reply, tokens_used=tokens)
-    except anthropic.APIError as e:
-        raise HTTPException(status_code=502, detail=f"Claude API error: {str(e)}")
+    except Exception as e:
+        raise HTTPException(status_code=502, detail=f"Gemini API error: {str(e)}")
 
 
 @router.post("/stream")
 async def chat_stream(req: ChatRequest):
-    api_key = os.getenv("ANTHROPIC_API_KEY")
-    if not api_key:
-        raise HTTPException(status_code=500, detail="ANTHROPIC_API_KEY not configured")
-
-    client = anthropic.Anthropic(api_key=api_key)
+    model = _get_gemini_client()
     system_prompt = _build_system_prompt(req.user_type, req.context)
-    messages = [{"role": m.role, "content": m.content} for m in req.messages]
+
+    messages = req.messages
+    history = _convert_messages_to_gemini(messages[:-1]) if len(messages) > 1 else []
+    last_message = messages[-1].content if messages else ""
 
     async def generate() -> AsyncIterator[str]:
         try:
-            with client.messages.stream(
-                model=CLAUDE_MODEL,
-                max_tokens=1024,
-                system=system_prompt,
-                messages=messages,
-            ) as stream:
-                for text in stream.text_stream:
-                    yield f"data: {text}\n\n"
+            chat = model.start_chat(history=history)
+            full_message = f"{system_prompt}\n\n{last_message}" if not history else last_message
+            response = chat.send_message(full_message, stream=True)
+            for chunk in response:
+                if chunk.text:
+                    yield f"data: {chunk.text}\n\n"
             yield "data: [DONE]\n\n"
         except Exception as e:
             yield f"data: [ERROR] {str(e)}\n\n"
