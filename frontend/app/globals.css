@@ -1,0 +1,75 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Inter:wght@300;400;500;600;700&display=swap');
+
+@layer base {
+  :root {
+    --background: 222 47% 4%;
+    --foreground: 210 40% 98%;
+    --card: 222 47% 7%;
+    --card-foreground: 210 40% 98%;
+    --popover: 222 47% 7%;
+    --popover-foreground: 210 40% 98%;
+    --primary: 173 80% 50%;
+    --primary-foreground: 222 47% 4%;
+    --secondary: 222 47% 12%;
+    --secondary-foreground: 210 40% 98%;
+    --muted: 222 47% 12%;
+    --muted-foreground: 215 20% 55%;
+    --accent: 173 60% 30%;
+    --accent-foreground: 210 40% 98%;
+    --destructive: 0 62% 30%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 222 47% 15%;
+    --input: 222 47% 12%;
+    --ring: 173 80% 50%;
+    --radius: 0.6rem;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    background-image:
+      radial-gradient(ellipse at 20% 50%, rgba(20, 184, 166, 0.05) 0%, transparent 50%),
+      radial-gradient(ellipse at 80% 20%, rgba(45, 212, 191, 0.03) 0%, transparent 50%);
+  }
+}
+
+/* DNA sequence base colors */
+.base-A { @apply text-bio-a font-mono font-bold; }
+.base-T { @apply text-bio-t font-mono font-bold; }
+.base-G { @apply text-bio-g font-mono font-bold; }
+.base-C { @apply text-bio-c font-mono font-bold; }
+.base-U { @apply text-bio-u font-mono font-bold; }
+
+/* Codon highlight variants */
+.codon-start { @apply bg-green-500/20 border border-green-500/40 rounded px-0.5; }
+.codon-stop  { @apply bg-bio-stop/20 border border-bio-stop/40 rounded px-0.5; }
+
+/* Custom scrollbar */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: hsl(var(--muted)); }
+::-webkit-scrollbar-thumb { background: hsl(var(--border)); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: hsl(var(--ring)); }
+
+/* Skeleton shimmer */
+.skeleton {
+  background: linear-gradient(90deg, hsl(var(--muted)) 25%, hsl(var(--secondary)) 50%, hsl(var(--muted)) 75%);
+  background-size: 200% 100%;
+  @apply animate-shimmer rounded;
+}
+
+/* Glow card effect */
+.glow-card {
+  box-shadow: 0 0 0 1px hsl(var(--border)), 0 4px 24px -4px rgba(0,0,0,0.6);
+  transition: box-shadow 0.2s ease;
+}
+.glow-card:hover {
+  box-shadow: 0 0 0 1px hsl(var(--ring) / 0.5), 0 8px 32px -4px rgba(45,212,191,0.15);
+}

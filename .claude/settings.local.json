@@ -1,0 +1,7 @@
+{
+  "permissions": {
+    "allow": [
+      "PowerShell(Get-ChildItem \"D:\\\\Study FY\\\\BioAI\" -Recurse -File | Select-Object -ExpandProperty FullName | Sort-Object | ForEach-Object { $_.Replace\\(\"D:\\\\Study FY\\\\BioAI\\\\\", \"\"\\) })"
+    ]
+  }
+}
