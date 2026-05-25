@@ -12,12 +12,16 @@ const nextConfig = {
   async headers() {
     return [
       {
-        // Allow AlphaFold EBI iframe embedding
         source: "/(.*)",
         headers: [
           {
             key: "Content-Security-Policy",
-            value: "frame-src https://alphafold.ebi.ac.uk https://www.ncbi.nlm.nih.gov; connect-src * blob: data:; worker-src blob:;",
+            // Allow Spline embed + AlphaFold + NCBI iframes
+            value: [
+              "frame-src https://my.spline.design https://alphafold.ebi.ac.uk https://www.ncbi.nlm.nih.gov",
+              "connect-src * blob: data:",
+              "worker-src blob:",
+            ].join("; "),
           },
         ],
       },
