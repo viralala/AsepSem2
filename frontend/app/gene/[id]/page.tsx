@@ -177,7 +177,7 @@ export default function GeneDetailPage() {
 
         {/* Right column — Protein panel */}
         <div className="space-y-6">
-          <ProteinPanel geneId={id} organism="human" />
+          <ProteinPanel geneId={id} organism={gene.organism || "human"} />
 
           {/* Aliases */}
           {gene.aliases.filter(Boolean).length > 0 && (

@@ -7,7 +7,8 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { Search, Dna, Microscope, Zap, Shield, ArrowRight, FlaskConical } from "lucide-react";
 import { ORGANISM_INFO, type Organism } from "@/lib/types";
-import { SplineHero } from "@/components/SplineHero";
+import { WebGLShader } from "@/components/ui/web-gl-shader";
+import { LiquidButton } from "@/components/ui/liquid-glass-button";
 import { GlobeScene } from "@/components/GlobeScene";
 
 const EXAMPLE_QUERIES = ["BRCA1", "TP53", "Alzheimer's disease", "APOE", "insulin", "EGFR"];
@@ -122,26 +123,52 @@ export default function HomePage() {
   return (
     <div className="relative overflow-hidden">
 
+      {/* ── WebGL Shader — full-page fixed background ──────────────────── */}
+      <WebGLShader />
+
+      {/* Dark scrim over the shader — tones down intensity so content reads clearly */}
+      <div
+        className="fixed inset-0 pointer-events-none"
+        style={{ background: "rgba(2, 8, 24, 0.65)", zIndex: 0 }}
+      />
+
+      {/* All page content — sits above the scrim */}
+      <div className="relative" style={{ zIndex: 1 }}>
+
       {/* ── Hero ──────────────────────────────────────────────────────
-          Full-width section so the Spline scene can breathe.
+          Full-width section so the shader can breathe.
           Text content is constrained inside max-w-4xl.
       ─────────────────────────────────────────────────────────────── */}
       <section className="relative min-h-[680px] sm:min-h-[760px] flex items-center justify-center overflow-hidden">
 
-        {/* Spline 3D scene — absolute background */}
-        <SplineHero />
+        {/* Edge gradients — blend shader into the section edges */}
+        <div className="absolute inset-x-0 bottom-0 h-80 bg-gradient-to-t from-[#020818] via-[#020818]/70 to-transparent pointer-events-none" />
+        <div className="absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-[#020818]/60 to-transparent pointer-events-none" />
+        <div className="absolute inset-y-0 left-0 w-48 bg-gradient-to-r from-[#020818]/80 to-transparent pointer-events-none" />
+        <div className="absolute inset-y-0 right-0 w-48 bg-gradient-to-l from-[#020818]/80 to-transparent pointer-events-none" />
 
-        {/* Hero text — on top of Spline */}
+        {/* Hero text */}
         <div className="relative z-10 text-center max-w-4xl mx-auto px-4 py-24 sm:py-36 w-full">
 
+          {/* Subtle dark halo behind the text block so it pops off the shader */}
+          <div
+            className="absolute inset-0 -z-10 rounded-3xl"
+            style={{
+              background: "radial-gradient(ellipse 80% 70% at 50% 45%, rgba(2,8,24,0.75) 0%, transparent 100%)",
+            }}
+          />
+
           {/* Badge */}
-          <div className="hero-badge inline-flex items-center gap-2 bg-teal-500/10 border border-teal-500/20 rounded-full px-4 py-1.5 text-sm text-teal-400 mb-6 backdrop-blur-sm">
+          <div className="hero-badge inline-flex items-center gap-2 bg-teal-500/15 border border-teal-500/30 rounded-full px-4 py-1.5 text-sm text-teal-300 mb-6 backdrop-blur-sm shadow-lg shadow-teal-500/10">
             <Dna className="w-4 h-4" />
-            <span>Powered by NCBI · UniProt · Claude AI</span>
+            <span>Powered by NCBI · UniProt · Gemini AI</span>
           </div>
 
           {/* Title */}
-          <h1 className="hero-title text-5xl sm:text-6xl lg:text-7xl font-bold tracking-tight text-foreground mb-5 leading-[1.1]">
+          <h1
+            className="hero-title text-5xl sm:text-6xl lg:text-7xl font-bold tracking-tight text-white mb-5 leading-[1.1]"
+            style={{ textShadow: "0 2px 40px rgba(2,8,24,0.8), 0 1px 8px rgba(0,0,0,0.6)" }}
+          >
             Explore the{" "}
             <span className="bg-gradient-to-r from-teal-400 via-cyan-300 to-blue-400 bg-clip-text text-transparent">
               genome
@@ -150,14 +177,26 @@ export default function HomePage() {
           </h1>
 
           {/* Subtitle */}
-          <p className="hero-subtitle text-xl text-muted-foreground max-w-2xl mx-auto mb-10 leading-relaxed">
+          <p
+            className="hero-subtitle text-xl text-slate-300 max-w-2xl mx-auto mb-10 leading-relaxed"
+            style={{ textShadow: "0 1px 12px rgba(2,8,24,0.9)" }}
+          >
             Search genes, translate DNA, predict disease risk from your SNP data,
             and get plain-English explanations from an expert AI assistant.
           </p>
 
           {/* Search bar */}
           <div className="hero-search max-w-2xl mx-auto mb-4">
-            <div className="flex flex-col sm:flex-row gap-2">
+            <div
+              className="flex flex-col sm:flex-row gap-2 p-1.5 rounded-2xl"
+              style={{
+                background: "rgba(5, 12, 42, 0.70)",
+                backdropFilter: "blur(20px)",
+                WebkitBackdropFilter: "blur(20px)",
+                border: "1px solid rgba(255,255,255,0.10)",
+                boxShadow: "0 8px 32px rgba(0,0,0,0.5), 0 0 0 1px rgba(45,212,191,0.06)",
+              }}
+            >
               <div className="relative flex-1">
                 <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
                 <input
@@ -165,39 +204,37 @@ export default function HomePage() {
                   onChange={e => setQuery(e.target.value)}
                   onKeyDown={e => e.key === "Enter" && handleSearch()}
                   placeholder="Search gene, disease, or accession (e.g. BRCA1, TP53)…"
-                  className="w-full pl-11 pr-4 py-3.5 bg-white/5 backdrop-blur-md border border-white/10 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-teal-500/50 placeholder:text-muted-foreground transition-colors focus:bg-white/[0.08]"
+                  className="w-full pl-11 pr-4 py-3 bg-transparent border-0 rounded-xl text-sm focus:outline-none placeholder:text-muted-foreground text-white"
                 />
               </div>
 
               <select
                 value={organism}
                 onChange={e => setOrganism(e.target.value as Organism | "")}
-                className="sm:w-40 px-3 py-3.5 bg-white/5 backdrop-blur-md border border-white/10 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-teal-500/50 text-foreground"
+                className="sm:w-40 px-3 py-3 bg-white/5 border-0 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-teal-500/50 text-white"
               >
-                <option value="">All organisms</option>
+                <option value="" className="bg-[#020818]">All organisms</option>
                 {(Object.entries(ORGANISM_INFO) as [Organism, (typeof ORGANISM_INFO)[Organism]][]).map(
                   ([key, info]) => (
-                    <option key={key} value={key}>{info.emoji} {info.label}</option>
+                    <option key={key} value={key} className="bg-[#020818]">{info.emoji} {info.label}</option>
                   )
                 )}
               </select>
 
-              <motion.button
+              <LiquidButton
                 onClick={() => handleSearch()}
-                whileHover={{ scale: 1.03, boxShadow: "0 0 24px rgba(45,212,191,0.35)" }}
-                whileTap={{ scale: 0.97 }}
-                transition={{ type: "spring", stiffness: 400, damping: 22 }}
-                className="px-6 py-3.5 bg-teal-600 hover:bg-teal-500 text-white rounded-xl font-medium text-sm flex items-center gap-2"
+                className="text-white border border-teal-500/30 rounded-xl px-6 py-3 text-sm font-semibold flex items-center gap-2 bg-teal-600/20 hover:bg-teal-600/30"
+                size="default"
               >
                 Search
                 <ArrowRight className="w-4 h-4" />
-              </motion.button>
+              </LiquidButton>
             </div>
           </div>
 
           {/* Example chips */}
           <div className="hero-chips flex flex-wrap justify-center gap-2">
-            <span className="text-xs text-muted-foreground self-center">Try:</span>
+            <span className="text-xs text-slate-400 self-center font-medium">Try:</span>
             {EXAMPLE_QUERIES.map(q => (
               <motion.button
                 key={q}
@@ -205,7 +242,7 @@ export default function HomePage() {
                 whileHover={{ scale: 1.05, borderColor: "rgba(45,212,191,0.5)" }}
                 whileTap={{ scale: 0.95 }}
                 transition={{ type: "spring", stiffness: 400, damping: 22 }}
-                className="text-xs px-3 py-1 bg-white/5 border border-white/10 rounded-full text-muted-foreground hover:text-teal-400 font-mono backdrop-blur-sm"
+                className="text-xs px-3 py-1.5 bg-[#020818]/60 border border-white/15 rounded-full text-slate-300 hover:text-teal-400 font-mono backdrop-blur-md shadow-sm"
               >
                 {q}
               </motion.button>
@@ -214,9 +251,9 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* ── Feature cards ──────────────────────────────────────────── */}
+      {/* ── Feature cards ─────────────────────────────────────── */}
       <section ref={featuresRef} className="max-w-7xl mx-auto px-4 pb-24">
-        <h2 className="features-heading text-2xl font-semibold text-foreground mb-6">
+        <h2 className="features-heading text-2xl font-semibold text-white mb-6 drop-shadow-md">
           Everything you need
         </h2>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
@@ -224,7 +261,7 @@ export default function HomePage() {
             <motion.a
               key={href}
               href={href}
-              className="feature-card glass-card rounded-2xl p-6 block group cursor-pointer"
+              className="feature-card bg-[#050c2a]/60 border border-white/10 rounded-2xl p-6 block group cursor-pointer backdrop-blur-sm"
               whileHover={{
                 y: -6,
                 boxShadow: `0 20px 48px -8px ${accent}, 0 0 0 1px ${border}`,
@@ -238,10 +275,10 @@ export default function HomePage() {
               >
                 {icon}
               </div>
-              <h3 className="font-semibold text-foreground mb-2 group-hover:text-teal-300 transition-colors">
+              <h3 className="font-semibold text-white mb-2 group-hover:text-teal-300 transition-colors">
                 {title}
               </h3>
-              <p className="text-sm text-muted-foreground leading-relaxed">{desc}</p>
+              <p className="text-sm text-slate-400 leading-relaxed">{desc}</p>
               <div className="flex items-center gap-1 mt-5 text-xs text-teal-400 opacity-0 group-hover:opacity-100 transition-opacity duration-200">
                 <span>Explore</span>
                 <ArrowRight className="w-3 h-3" />
@@ -251,9 +288,9 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* ── Organism quick-nav ─────────────────────────────────────── */}
+      {/* ── Organism quick-nav ─────────────────────────────────── */}
       <section ref={organismsRef} className="max-w-7xl mx-auto px-4 pb-24">
-        <h2 className="organisms-heading text-2xl font-semibold text-foreground mb-6">
+        <h2 className="organisms-heading text-2xl font-semibold text-white mb-6 drop-shadow-md">
           Browse by organism
         </h2>
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
@@ -287,9 +324,9 @@ export default function HomePage() {
           className="relative rounded-3xl overflow-hidden"
           style={{
             minHeight: 500,
-            background: "rgba(5,12,42,0.50)",
-            border: "1px solid rgba(255,255,255,0.07)",
-            backdropFilter: "blur(20px)",
+            background: "rgba(5,12,42,0.80)",
+            border: "1px solid rgba(255,255,255,0.09)",
+            backdropFilter: "blur(24px)",
           }}
         >
           {/* Globe canvas — fills the card */}
@@ -356,6 +393,7 @@ export default function HomePage() {
         </div>
       </section>
 
+      </div>{/* end z-[1] content wrapper */}
     </div>
   );
 }

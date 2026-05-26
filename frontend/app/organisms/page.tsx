@@ -19,7 +19,7 @@ function OrganismsContent() {
           important model organisms in biomedical research.
         </p>
       </div>
-      <OrganismBrowser />
+      <OrganismBrowser initialOrganism={initialOrganism} />
       <GenomicChatbot
         context="organism browser — model organisms in biomedical research"
         initialMessage="I can tell you about any model organism, its strengths as a research model, key genes, or how it compares to humans. What would you like to know?"

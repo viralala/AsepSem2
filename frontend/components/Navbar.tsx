@@ -6,6 +6,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { Dna, Menu, X } from "lucide-react";
 import { useState } from "react";
 import { cn } from "@/lib/utils";
+import { ShowcaseTour } from "@/components/ShowcaseTour";
 
 const NAV_LINKS = [
   { href: "/search",          label: "Gene Search" },
@@ -65,6 +66,11 @@ export function Navbar() {
                 </motion.span>
               </Link>
             ))}
+          </div>
+
+          {/* Live Demo Button */}
+          <div className="hidden md:block ml-2">
+            <ShowcaseTour />
           </div>
 
           {/* Mobile toggle */}

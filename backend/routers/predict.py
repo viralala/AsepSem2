@@ -1,4 +1,4 @@
-import io
+import asyncio
 import os
 import re
 from typing import List
@@ -111,7 +111,7 @@ Write a clear, organized report covering:
 Keep it under 400 words. Do NOT provide specific medical advice."""
 
     try:
-        response = model.generate_content(prompt)
+        response = await asyncio.to_thread(model.generate_content, prompt)
         return response.text
     except Exception:
         return "AI report generation failed. Please review the raw associations above."
@@ -135,17 +135,19 @@ async def snp_risk_predict(
     if not snps:
         raise HTTPException(status_code=400, detail="No valid SNP entries found in file. Check the file format.")
 
-    # query GWAS for first 100 rsIDs (rate limiting)
+    # Query GWAS in parallel batches of 10 (much faster than sequential)
     all_associations: List[GWASAssociation] = []
-    for snp in snps[:100]:
-        try:
-            assocs = await _query_gwas(snp.rsid)
-            all_associations.extend(assocs)
-        except Exception:
-            continue
+    batch_size = 10
+    for i in range(0, min(len(snps), 100), batch_size):
+        batch = snps[i : i + batch_size]
+        tasks = [_query_gwas(snp.rsid) for snp in batch]
+        results = await asyncio.gather(*tasks, return_exceptions=True)
+        for result in results:
+            if isinstance(result, list):
+                all_associations.extend(result)
 
     # deduplicate by trait
-    seen_traits = set()
+    seen_traits: set = set()
     unique_associations = []
     for a in all_associations:
         if a.trait and a.trait not in seen_traits:

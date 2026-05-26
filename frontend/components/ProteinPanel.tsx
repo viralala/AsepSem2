@@ -107,20 +107,21 @@ export function ProteinPanel({ geneId, organism = "human" }: Props) {
           </div>
         )}
 
-        {/* AlphaFold embed */}
-        {protein.alphafold_url && (
+        {/* AlphaFold 3D structure viewer */}
+        {protein.accession && (
           <div>
             <div className="text-xs font-medium text-muted-foreground mb-2">3D STRUCTURE (AlphaFold)</div>
-            <div className="bg-navy-900 rounded-lg border border-border overflow-hidden" style={{ height: "300px" }}>
+            <div className="bg-navy-900 rounded-lg border border-border overflow-hidden" style={{ height: "340px" }}>
               <iframe
-                src={`https://alphafold.ebi.ac.uk/entry/${protein.accession}`}
-                className="w-full h-full"
-                title={`AlphaFold structure for ${protein.accession}`}
+                src={`https://www.ebi.ac.uk/pdbe/molstar/alphafold/?afdb=${protein.accession}&hide-controls-icon=1&hide-expand-icon=1&subscribe-events=0`}
+                className="w-full h-full border-0"
+                title={`AlphaFold 3D structure for ${protein.accession}`}
                 allow="fullscreen"
+                loading="lazy"
               />
             </div>
             <p className="text-xs text-muted-foreground mt-1.5">
-              Structure predicted by AlphaFold (DeepMind / EMBL-EBI). Confidence varies by region.
+              Interactive 3D structure predicted by AlphaFold (DeepMind / EMBL-EBI). Drag to rotate, scroll to zoom.
             </p>
           </div>
         )}

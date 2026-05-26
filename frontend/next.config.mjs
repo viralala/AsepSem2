@@ -18,7 +18,7 @@ const nextConfig = {
             key: "Content-Security-Policy",
             // Allow Spline embed + AlphaFold + NCBI iframes
             value: [
-              "frame-src https://my.spline.design https://alphafold.ebi.ac.uk https://www.ncbi.nlm.nih.gov",
+              "frame-src https://my.spline.design https://viewer.spline.design https://prod.spline.design https://alphafold.ebi.ac.uk https://www.ncbi.nlm.nih.gov https://www.ebi.ac.uk",
               "connect-src * blob: data:",
               "worker-src blob:",
             ].join("; "),

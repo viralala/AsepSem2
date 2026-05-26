@@ -33,8 +33,8 @@ const KEY_GENES: Record<Organism, { symbol: string; function: string; geneId: st
   ],
   c_elegans: [
     { symbol: "cep-1", function: "p53 homolog", geneId: "174740" },
-    { symbol: "lin-12", function: "Notch signaling", geneId: "172981" },
-    { symbol: "daf-16", function: "FOXO longevity", geneId: "172981" },
+    { symbol: "lin-12", function: "Notch signaling", geneId: "181336" },
+    { symbol: "daf-16", function: "FOXO longevity", geneId: "181348" },
     { symbol: "unc-22", function: "Muscle structure", geneId: "178530" },
   ],
   yeast: [
@@ -54,8 +54,8 @@ const SAMPLE_FASTAS: Record<Organism, { label: string; accession: string }[]> = 
   yeast: [{ label: "ACT1 mRNA (NM_001183582)", accession: "NM_001183582" }],
 };
 
-export function OrganismBrowser() {
-  const [active, setActive] = useState<Organism>("human");
+export function OrganismBrowser({ initialOrganism = "human" }: { initialOrganism?: string }) {
+  const [active, setActive] = useState<Organism>((initialOrganism as Organism) || "human");
   const router = useRouter();
   const info = ORGANISM_INFO[active];
   const stats = ORGANISM_GENOME_STATS[active];

@@ -1,5 +1,5 @@
+import asyncio
 import os
-from typing import AsyncIterator
 
 import google.generativeai as genai
 from fastapi import APIRouter, HTTPException
@@ -67,9 +67,8 @@ async def chat_message(req: ChatRequest):
         chat = model.start_chat(history=history)
         # Prepend system prompt to first message context
         full_message = f"{system_prompt}\n\n{last_message}" if not history else last_message
-        response = chat.send_message(full_message)
+        response = await asyncio.to_thread(chat.send_message, full_message)
         reply = response.text
-        # Gemini doesn't expose token counts the same way; use a rough estimate
         tokens = response.usage_metadata.total_token_count if hasattr(response, "usage_metadata") else 0
         return ChatResponse(reply=reply, tokens_used=tokens)
     except Exception as e:
@@ -85,11 +84,15 @@ async def chat_stream(req: ChatRequest):
     history = _convert_messages_to_gemini(messages[:-1]) if len(messages) > 1 else []
     last_message = messages[-1].content if messages else ""
 
-    async def generate() -> AsyncIterator[str]:
+    async def generate():
         try:
             chat = model.start_chat(history=history)
             full_message = f"{system_prompt}\n\n{last_message}" if not history else last_message
-            response = chat.send_message(full_message, stream=True)
+
+            # Run sync Gemini call in a thread to avoid blocking the event loop
+            response = await asyncio.to_thread(chat.send_message, full_message, stream=True)
+
+            # Iterate chunks — still sync but response is already fetched
             for chunk in response:
                 if chunk.text:
                     yield f"data: {chunk.text}\n\n"
