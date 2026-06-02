@@ -1,11 +1,11 @@
 "use client";
 
-import { useState, useRef } from "react";
-import { Upload, AlertTriangle, Shield, ChevronRight, FileText, Loader2, X, AlertCircle } from "lucide-react";
-import { RiskReport, GWASAssociation, UserType } from "@/lib/types";
+import { useRef, useState } from "react";
+import { AlertCircle, AlertTriangle, ChevronRight, FileText, Loader2, Shield, Upload, X } from "lucide-react";
 import { GenomicChatbot } from "@/components/GenomicChatbot";
 import { BACKEND_URL } from "@/lib/utils";
 import { cn } from "@/lib/utils";
+import { GWASAssociation, RiskReport, UserType } from "@/lib/types";
 
 const USER_TYPE_LABELS: Record<UserType, string> = {
   layperson: "Simple English",
@@ -14,8 +14,8 @@ const USER_TYPE_LABELS: Record<UserType, string> = {
 };
 
 export default function RiskPage() {
-  const [file, setFile] = useState<File | null>(null);
   const [userType, setUserType] = useState<UserType>("layperson");
+  const [file, setFile] = useState<File | null>(null);
   const [loading, setLoading] = useState(false);
   const [report, setReport] = useState<RiskReport | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -67,7 +67,6 @@ export default function RiskPage() {
 
   return (
     <div className="max-w-4xl mx-auto px-4 py-8">
-      {/* Header */}
       <div className="mb-8">
         <h1 className="text-3xl font-bold text-foreground mb-2 flex items-center gap-3">
           <span className="w-10 h-10 rounded-xl bg-orange-500/10 flex items-center justify-center">
@@ -81,7 +80,6 @@ export default function RiskPage() {
         </p>
       </div>
 
-      {/* Medical disclaimer */}
       <div className="flex gap-3 bg-yellow-500/10 border border-yellow-500/20 rounded-xl p-4 mb-6">
         <AlertTriangle className="w-4 h-4 text-yellow-400 shrink-0 mt-0.5" />
         <div className="text-sm text-yellow-200/80 leading-relaxed">
@@ -91,26 +89,22 @@ export default function RiskPage() {
         </div>
       </div>
 
-      {/* Upload card */}
       {!report && (
         <div className="glass-card rounded-2xl p-6 mb-6">
-          {/* Dropzone */}
           <div
             onDrop={handleDrop}
-            onDragOver={e => e.preventDefault()}
+            onDragOver={(e) => e.preventDefault()}
             onClick={() => inputRef.current?.click()}
             className={cn(
               "border-2 border-dashed rounded-xl p-8 text-center cursor-pointer transition-all",
-              file
-                ? "border-teal-500/40 bg-teal-500/5"
-                : "border-border hover:border-teal-500/30 hover:bg-teal-500/5"
+              file ? "border-teal-500/40 bg-teal-500/5" : "border-border hover:border-teal-500/30 hover:bg-teal-500/5"
             )}
           >
             <input
               ref={inputRef}
               type="file"
               accept=".txt"
-              onChange={e => e.target.files?.[0] && handleFile(e.target.files[0])}
+              onChange={(e) => e.target.files?.[0] && handleFile(e.target.files[0])}
               className="hidden"
             />
             {file ? (
@@ -121,7 +115,10 @@ export default function RiskPage() {
                   <p className="text-xs text-muted-foreground mt-0.5">{(file.size / 1024).toFixed(1)} KB</p>
                 </div>
                 <button
-                  onClick={e => { e.stopPropagation(); setFile(null); }}
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    setFile(null);
+                  }}
                   className="ml-2 p-1 rounded-md hover:bg-white/5 text-muted-foreground hover:text-foreground transition-colors"
                 >
                   <X className="w-4 h-4" />
@@ -136,7 +133,6 @@ export default function RiskPage() {
             )}
           </div>
 
-          {/* Options */}
           <div className="mt-4 flex flex-col sm:flex-row gap-3">
             <div className="flex-1">
               <label className="block text-xs font-medium text-muted-foreground mb-1.5 uppercase tracking-wide">
@@ -144,11 +140,13 @@ export default function RiskPage() {
               </label>
               <select
                 value={userType}
-                onChange={e => setUserType(e.target.value as UserType)}
+                onChange={(e) => setUserType(e.target.value as UserType)}
                 className="w-full px-3 py-2.5 bg-muted border border-border rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-ring text-foreground"
               >
                 {(Object.entries(USER_TYPE_LABELS) as [UserType, string][]).map(([k, v]) => (
-                  <option key={k} value={k}>{v}</option>
+                  <option key={k} value={k}>
+                    {v}
+                  </option>
                 ))}
               </select>
             </div>
@@ -180,15 +178,13 @@ export default function RiskPage() {
         </div>
       )}
 
-      {/* Report */}
       {report && (
         <div className="space-y-5">
-          {/* Stats */}
           <div className="grid grid-cols-3 gap-3">
             {[
               { label: "SNPs analyzed", value: report.snps_analyzed.toLocaleString() },
               { label: "GWAS hits", value: report.associations_found.length },
-              { label: "Unique traits", value: [...new Set(report.associations_found.map(a => a.trait))].length },
+              { label: "Unique traits", value: Array.from(new Set(report.associations_found.map((a) => a.trait))).length },
             ].map(({ label, value }) => (
               <div key={label} className="glass-card rounded-xl p-4 text-center">
                 <div className="text-2xl font-bold font-mono text-orange-400">{value}</div>
@@ -197,7 +193,6 @@ export default function RiskPage() {
             ))}
           </div>
 
-          {/* AI report */}
           <div className="glass-card rounded-2xl p-6">
             <h2 className="font-semibold text-foreground mb-4 flex items-center gap-2">
               <Shield className="w-4 h-4 text-teal-400" />
@@ -208,25 +203,27 @@ export default function RiskPage() {
             </div>
           </div>
 
-          {/* Disclaimer */}
           <div className="flex gap-3 bg-yellow-500/10 border border-yellow-500/20 rounded-xl p-4">
             <AlertTriangle className="w-4 h-4 text-yellow-400 shrink-0 mt-0.5" />
             <p className="text-xs text-yellow-200/80">{report.disclaimer}</p>
           </div>
 
-          {/* Associations table */}
           {report.associations_found.length > 0 && (
             <div className="glass-card rounded-xl overflow-hidden">
               <div className="px-5 py-3 border-b border-border">
                 <h3 className="text-sm font-semibold text-foreground">Raw GWAS Associations</h3>
-                <p className="text-xs text-muted-foreground mt-0.5">All associations are from the GWAS Catalog (EBI). p-value thresholds may vary by study.</p>
+                <p className="text-xs text-muted-foreground mt-0.5">
+                  All associations are from the GWAS Catalog (EBI). p-value thresholds may vary by study.
+                </p>
               </div>
               <div className="overflow-x-auto">
                 <table className="w-full text-sm">
                   <thead className="bg-muted/50">
                     <tr>
-                      {["rsID", "Trait", "p-value", "Odds Ratio", "Risk Allele"].map(h => (
-                        <th key={h} className="text-left px-4 py-2.5 text-xs font-medium text-muted-foreground">{h}</th>
+                      {["rsID", "Trait", "p-value", "Odds Ratio", "Risk Allele"].map((h) => (
+                        <th key={h} className="text-left px-4 py-2.5 text-xs font-medium text-muted-foreground">
+                          {h}
+                        </th>
                       ))}
                     </tr>
                   </thead>
@@ -247,7 +244,10 @@ export default function RiskPage() {
           )}
 
           <button
-            onClick={() => { setReport(null); setFile(null); }}
+            onClick={() => {
+              setReport(null);
+              setFile(null);
+            }}
             className="text-sm text-muted-foreground hover:text-foreground transition-colors"
           >
             ← Upload a different file

@@ -24,7 +24,7 @@ export default function AboutPage() {
           <h2 className="text-lg font-semibold text-foreground mb-3">Mission</h2>
           <p className="text-sm text-foreground/70 leading-relaxed">
             Public genomic databases like NCBI and UniProt contain an extraordinary wealth of knowledge,
-            but navigating them requires expertise most people don't have. BioAI bridges that gap by
+            but navigating them requires expertise most people don&apos;t have. BioAI bridges that gap by
             combining real-time database queries with AI-powered explanations, interactive tools, and
             a clean interface designed for clarity.
           </p>
@@ -84,7 +84,7 @@ export default function AboutPage() {
             AI Disclaimer
           </h2>
           <p className="text-sm text-foreground/70 leading-relaxed">
-            The BioAI chatbot uses Anthropic's Claude to generate explanations. While the AI is
+            The BioAI chatbot uses Anthropic&apos;s Claude to generate explanations. While the AI is
             knowledgeable, it can make mistakes. Always verify important scientific information
             against primary literature and authoritative databases.
           </p>

@@ -120,10 +120,10 @@ export function SequenceViewer({ sequence, type = "dna", label, maxCharsVisible 
         <span>{sequence.length.toLocaleString()} {type === "protein" ? "aa" : "bp"}</span>
         {(type === "dna" || type === "rna") && (
           <>
-            <span className="text-bio-a">A: {[...sequence].filter(c => c === "A").length}</span>
-            <span className="text-bio-t">T: {[...sequence].filter(c => c === "T").length}</span>
-            <span className="text-bio-g">G: {[...sequence].filter(c => c === "G").length}</span>
-            <span className="text-bio-c">C: {[...sequence].filter(c => c === "C").length}</span>
+            <span className="text-bio-a">A: {Array.from(sequence).filter((c) => c === "A").length}</span>
+            <span className="text-bio-t">T: {Array.from(sequence).filter((c) => c === "T").length}</span>
+            <span className="text-bio-g">G: {Array.from(sequence).filter((c) => c === "G").length}</span>
+            <span className="text-bio-c">C: {Array.from(sequence).filter((c) => c === "C").length}</span>
           </>
         )}
       </div>
